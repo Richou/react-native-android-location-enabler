@@ -38,7 +38,11 @@ class AndroidLocationEnablerModule(reactContext: ReactApplicationContext) :
   }
 
   override fun isLocationEnabled(promise: Promise) {
-    if (currentActivity == null) return
+    // if (currentActivity == null) return
+    if (getCurrentActivity() == null) {
+      promise.reject(AndroidLocationEnablerException(ERR_INTERNAL_ERROR))
+      return
+    }
 
     val locationManager = this.context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
 
@@ -52,7 +56,11 @@ class AndroidLocationEnablerModule(reactContext: ReactApplicationContext) :
   }
 
   override fun promptForEnableLocationIfNeeded(params: ReadableMap?, promise: Promise) {
-    if (currentActivity == null) return
+    // if (currentActivity == null) return
+    if (getCurrentActivity() == null) {
+      promise.reject(AndroidLocationEnablerException(ERR_INTERNAL_ERROR))
+      return
+    }
 
     this.promise = promise
 
@@ -114,7 +122,8 @@ class AndroidLocationEnablerModule(reactContext: ReactApplicationContext) :
   }
 
   private fun isLocationProviderEnabled(): Boolean {
-    val locationManager = currentActivity?.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    // val locationManager = currentActivity?.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    val locationManager = getCurrentActivity()?.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
       return true
     }

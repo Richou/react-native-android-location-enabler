@@ -1,7 +1,7 @@
 {
-  "name": "react-native-android-location-enabler",
+  "name": "@ksanbormukhim/react-native-android-location-enabler",
   "version": "3.0.1",
-  "description": "Display a GoogleMap like android popup to ask for user to enable location services if disabled",
+  "description": "Fork of react-native-android-location-enabler: fixes Android build on new React Native (getCurrentActivity)",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -46,16 +46,17 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Richou/react-native-android-location-enabler.git"
+    "url": "git+https://github.com/ksanbormukhim/react-native-android-location-enabler.git"
   },
   "author": "Richard <richard.robez@gmail.com> (https://github.com/Richou)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Richou/react-native-android-location-enabler/issues"
+    "url": "https://github.com/ksanbormukhim/react-native-android-location-enabler/issues"
   },
-  "homepage": "https://github.com/Richou/react-native-android-location-enabler#readme",
+  "homepage": "https://github.com/ksanbormukhim/react-native-android-location-enabler#readme",
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^19.6.0",
